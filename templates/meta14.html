@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard de Alumnos</title>
+  <!-- CSS externo ubicado en static/ -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='meta14.css') }}" />
+</head>
+<body>
+
+<!-- ══ ENCABEZADO ══════════════════════════════════════════ -->
+<header>
+  <h1>Dashboard de Alumnos</h1>
+  <p class="subtitle">Registro de calificaciones · Análisis estadístico con NumPy &amp; Pandas</p>
+</header>
+
+<!-- ══ CONTENIDO PRINCIPAL ════════════════════════════════ -->
+<main>
+
+  <!-- Tabla de alumnos -->
+  <h2 class="section-title">📋 Lista de Alumnos</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nombre</th>
+          <th>Calificación</th>
+          <th>Estatus</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for alumno in datos %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ alumno.nombre }}</td>
+          <td class="score">{{ alumno.calificacion }}</td>
+          <td>
+            {% if alumno.estatus == "Aprobado" %}
+              <span class="badge aprobado">✔ Aprobado</span>
+            {% else %}
+              <span class="badge reprobado">✖ Reprobado</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Tarjetas estadísticas -->
+  <h2 class="section-title">📊 Estadísticas</h2>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <div class="card-label">Promedio</div>
+      <div class="card-value">{{ promedio }}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🏆</div>
+      <div class="card-label">Calificación Máxima</div>
+      <div class="card-value">{{ maximo }}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📉</div>
+      <div class="card-label">Calificación Mínima</div>
+      <div class="card-value">{{ minimo }}</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════ -->
+<footer>
+  <strong>meta14.py</strong> · Desarrollado con Flask, NumPy &amp; Pandas &nbsp;|&nbsp; Práctica de Desarrollo Web
+</footer>
+
+</body>
+</html>
